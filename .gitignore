@@ -1,0 +1,12 @@
+﻿__pycache__/
+*.pyc
+.venv/
+.vercel/
+site/.vercel/
+data/own/
+data/kev.json
+.env
+.env.*
+config/own.json
+.vercel
+.env*

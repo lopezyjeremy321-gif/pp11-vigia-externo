@@ -1,0 +1,37 @@
+{
+ "domain": "elcibao-demo.test",
+ "date": "2026-11-15",
+ "assets": [
+  {
+   "host": "elcibao-demo.test",
+   "cname": null,
+   "a": [
+    "203.0.113.30"
+   ],
+   "resolves": true,
+   "cert_days": 79
+  },
+  {
+   "host": "tienda.elcibao-demo.test",
+   "cname": null,
+   "a": [
+    "203.0.113.31"
+   ],
+   "resolves": true,
+   "cert_days": 72
+  },
+  {
+   "host": "www.elcibao-demo.test",
+   "cname": null,
+   "a": [
+    "203.0.113.30"
+   ],
+   "resolves": true,
+   "cert_days": 79
+  }
+ ],
+ "findings": [],
+ "ct_wildcard": false,
+ "client": "el-cibao",
+ "client_name": "Ferretería El Cibao (demo)"
+}

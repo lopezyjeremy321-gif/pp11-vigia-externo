@@ -1,0 +1,62 @@
+{
+ "date": "2026-11-15",
+ "ct": [
+  "elcibao-demo.test",
+  "www.elcibao-demo.test",
+  "tienda.elcibao-demo.test"
+ ],
+ "dns": {
+  "elcibao-demo.test": {
+   "A": [
+    "203.0.113.30"
+   ],
+   "TXT": [
+    "v=spf1 mx -all"
+   ]
+  },
+  "_dmarc.elcibao-demo.test": {
+   "TXT": [
+    "v=DMARC1; p=quarantine"
+   ]
+  },
+  "www.elcibao-demo.test": {
+   "A": [
+    "203.0.113.30"
+   ]
+  },
+  "tienda.elcibao-demo.test": {
+   "A": [
+    "203.0.113.31"
+   ]
+  }
+ },
+ "http": {
+  "elcibao-demo.test": {
+   "status": 200,
+   "cert_not_after": "2027-02-02",
+   "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "default-src 'self'",
+    "x-content-type-options": "nosniff"
+   }
+  },
+  "www.elcibao-demo.test": {
+   "status": 200,
+   "cert_not_after": "2027-02-02",
+   "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "default-src 'self'",
+    "x-content-type-options": "nosniff"
+   }
+  },
+  "tienda.elcibao-demo.test": {
+   "status": 200,
+   "cert_not_after": "2027-01-26",
+   "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "default-src 'self'",
+    "x-content-type-options": "nosniff"
+   }
+  }
+ }
+}

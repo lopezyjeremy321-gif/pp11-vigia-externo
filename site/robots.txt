@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pp11-vigia-externo.vercel.app/sitemap.xml

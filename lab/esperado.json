@@ -1,0 +1,28 @@
+{
+ "los-haitises-2026-10-15": [
+  "blog-viejo.loshaitises-demo.test:dangling",
+  "crm.loshaitises-demo.test:headers",
+  "loshaitises-demo.test:dmarc",
+  "portal.loshaitises-demo.test:cert",
+  "portal.loshaitises-demo.test:headers",
+  "vpn.loshaitises-demo.test:CVE-2024-21762"
+ ],
+ "los-haitises-2026-11-15": [
+  "blog-viejo.loshaitises-demo.test:dangling",
+  "loshaitises-demo.test:dmarc",
+  "portal.loshaitises-demo.test:headers",
+  "soporte.loshaitises-demo.test:CVE-2024-1709"
+ ],
+ "sonrisa-caribe-2026-10-15": [
+  "citas.sonrisacaribe-demo.test:cert",
+  "gateway.sonrisacaribe-demo.test:CVE-2023-4966"
+ ],
+ "sonrisa-caribe-2026-11-15": [
+  "staging.sonrisacaribe-demo.test:dangling"
+ ],
+ "el-cibao-2026-10-15": [
+  "elcibao-demo.test:spf",
+  "tienda.elcibao-demo.test:cert"
+ ],
+ "el-cibao-2026-11-15": []
+}

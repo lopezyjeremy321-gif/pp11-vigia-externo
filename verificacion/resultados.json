@@ -1,0 +1,132 @@
+{
+  "lab": {
+    "snapshots": 6,
+    "seeded_findings": 15,
+    "detected": 15,
+    "false_positives": 0,
+    "dangling_detected": true,
+    "per_snapshot": [
+      {
+        "snapshot": "los-haitises-2026-10-15",
+        "expected": 6,
+        "found": 6,
+        "missed": [],
+        "false_positives": []
+      },
+      {
+        "snapshot": "los-haitises-2026-11-15",
+        "expected": 4,
+        "found": 4,
+        "missed": [],
+        "false_positives": []
+      },
+      {
+        "snapshot": "sonrisa-caribe-2026-10-15",
+        "expected": 2,
+        "found": 2,
+        "missed": [],
+        "false_positives": []
+      },
+      {
+        "snapshot": "sonrisa-caribe-2026-11-15",
+        "expected": 1,
+        "found": 1,
+        "missed": [],
+        "false_positives": []
+      },
+      {
+        "snapshot": "el-cibao-2026-10-15",
+        "expected": 2,
+        "found": 2,
+        "missed": [],
+        "false_positives": []
+      },
+      {
+        "snapshot": "el-cibao-2026-11-15",
+        "expected": 0,
+        "found": 0,
+        "missed": [],
+        "false_positives": []
+      }
+    ]
+  },
+  "diff": {
+    "clients": 3,
+    "correct": 3,
+    "detail": [
+      {
+        "client": "los-haitises",
+        "correct": true,
+        "new": [
+          "soporte.loshaitises-demo.test:CVE-2024-1709"
+        ],
+        "fixed": [
+          "crm.loshaitises-demo.test:headers",
+          "portal.loshaitises-demo.test:cert",
+          "vpn.loshaitises-demo.test:CVE-2024-21762"
+        ],
+        "assets_new": [
+          "soporte.loshaitises-demo.test"
+        ],
+        "assets_gone": [
+          "crm.loshaitises-demo.test"
+        ]
+      },
+      {
+        "client": "sonrisa-caribe",
+        "correct": true,
+        "new": [
+          "staging.sonrisacaribe-demo.test:dangling"
+        ],
+        "fixed": [
+          "citas.sonrisacaribe-demo.test:cert",
+          "gateway.sonrisacaribe-demo.test:CVE-2023-4966"
+        ],
+        "assets_new": [
+          "staging.sonrisacaribe-demo.test"
+        ],
+        "assets_gone": []
+      },
+      {
+        "client": "el-cibao",
+        "correct": true,
+        "new": [],
+        "fixed": [
+          "elcibao-demo.test:spf",
+          "tienda.elcibao-demo.test:cert"
+        ],
+        "assets_new": [],
+        "assets_gone": []
+      }
+    ]
+  },
+  "kev_catalog_entries": 1810,
+  "live_own_domains": {
+    "date": "2026-12-01",
+    "note": "Passive run on the developer's own domains; details kept private.",
+    "domains": [
+      {
+        "domain_label": "own-1",
+        "assets": 3,
+        "resolving": 3,
+        "ct_wildcard": true,
+        "declared": 1,
+        "findings_by_severity": {
+          "bajo": 2
+        },
+        "findings_by_kind": {
+          "headers_missing": 2
+        }
+      },
+      {
+        "domain_label": "own-2",
+        "assets": 3,
+        "resolving": 2,
+        "ct_wildcard": true,
+        "declared": 1,
+        "findings_by_severity": {},
+        "findings_by_kind": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+ "date": "2026-11-15",
+ "ct": [
+  "sonrisacaribe-demo.test",
+  "www.sonrisacaribe-demo.test",
+  "gateway.sonrisacaribe-demo.test",
+  "citas.sonrisacaribe-demo.test",
+  "staging.sonrisacaribe-demo.test"
+ ],
+ "dns": {
+  "sonrisacaribe-demo.test": {
+   "A": [
+    "198.51.100.10"
+   ],
+   "TXT": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+   ]
+  },
+  "_dmarc.sonrisacaribe-demo.test": {
+   "TXT": [
+    "v=DMARC1; p=reject; rua=mailto:d@sonrisacaribe-demo.test"
+   ]
+  },
+  "www.sonrisacaribe-demo.test": {
+   "A": [
+    "198.51.100.10"
+   ]
+  },
+  "gateway.sonrisacaribe-demo.test": {
+   "A": [
+    "198.51.100.11"
+   ]
+  },
+  "citas.sonrisacaribe-demo.test": {
+   "A": [
+    "198.51.100.12"
+   ]
+  },
+  "staging.sonrisacaribe-demo.test": {
+   "CNAME": [
+    "sonrisa-staging.azurewebsites.net"
+   ]
+  }
+ },
+ "http": {
+  "sonrisacaribe-demo.test": {
+   "status": 200,
+   "cert_not_after": "2027-04-01",
+   "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "default-src 'self'",
+    "x-content-type-options": "nosniff"
+   }
+  },
+  "www.sonrisacaribe-demo.test": {
+   "status": 200,
+   "cert_not_after": "2027-04-01",
+   "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "default-src 'self'",
+    "x-content-type-options": "nosniff"
+   }
+  },
+  "gateway.sonrisacaribe-demo.test": {
+   "status": 200,
+   "cert_not_after": "2027-06-15",
+   "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "default-src 'self'",
+    "x-content-type-options": "nosniff"
+   },
+   "product": {
+    "name": "netscaler",
+    "version": "13.1-49.15"
+   }
+  },
+  "citas.sonrisacaribe-demo.test": {
+   "status": 200,
+   "cert_not_after": "2027-10-12",
+   "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "default-src 'self'",
+    "x-content-type-options": "nosniff"
+   }
+  }
+ }
+}

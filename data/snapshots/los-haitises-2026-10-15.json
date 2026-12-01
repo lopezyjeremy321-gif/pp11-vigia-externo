@@ -1,0 +1,133 @@
+{
+ "domain": "loshaitises-demo.test",
+ "date": "2026-10-15",
+ "assets": [
+  {
+   "host": "blog-viejo.loshaitises-demo.test",
+   "cname": "loshaitises-blog.herokuapp.com",
+   "a": [],
+   "resolves": true
+  },
+  {
+   "host": "crm.loshaitises-demo.test",
+   "cname": null,
+   "a": [
+    "192.0.2.24"
+   ],
+   "resolves": true,
+   "cert_days": 119
+  },
+  {
+   "host": "loshaitises-demo.test",
+   "cname": null,
+   "a": [
+    "192.0.2.20"
+   ],
+   "resolves": true,
+   "cert_days": 97
+  },
+  {
+   "host": "mail.loshaitises-demo.test",
+   "cname": null,
+   "a": [
+    "192.0.2.21"
+   ],
+   "resolves": true
+  },
+  {
+   "host": "portal.loshaitises-demo.test",
+   "cname": null,
+   "a": [
+    "192.0.2.23"
+   ],
+   "resolves": true,
+   "cert_days": 9
+  },
+  {
+   "host": "vpn.loshaitises-demo.test",
+   "cname": null,
+   "a": [
+    "192.0.2.22"
+   ],
+   "resolves": true,
+   "cert_days": 138,
+   "product": "Fortinet FortiOS 7.2.4"
+  },
+  {
+   "host": "www.loshaitises-demo.test",
+   "cname": null,
+   "a": [
+    "192.0.2.20"
+   ],
+   "resolves": true,
+   "cert_days": 97
+  }
+ ],
+ "findings": [
+  {
+   "id": "blog-viejo.loshaitises-demo.test:dangling",
+   "severity": "critico",
+   "host": "blog-viejo.loshaitises-demo.test",
+   "kind": "dangling_cname",
+   "data": {
+    "target": "loshaitises-blog.herokuapp.com"
+   }
+  },
+  {
+   "id": "vpn.loshaitises-demo.test:CVE-2024-21762",
+   "severity": "critico",
+   "host": "vpn.loshaitises-demo.test",
+   "kind": "kev_exposed",
+   "data": {
+    "cve": "CVE-2024-21762",
+    "name": "Fortinet FortiOS Out-of-Bound Write Vulnerability",
+    "date_added": "2024-02-09",
+    "ransomware": "Known",
+    "fixed_in": "7.4.3 / 7.2.7 / 7.0.14 / 6.4.15 / 6.2.16",
+    "product": "Fortinet FortiOS 7.2.4"
+   }
+  },
+  {
+   "id": "loshaitises-demo.test:dmarc",
+   "severity": "alto",
+   "host": "loshaitises-demo.test",
+   "kind": "dmarc_missing",
+   "data": {}
+  },
+  {
+   "id": "portal.loshaitises-demo.test:cert",
+   "severity": "medio",
+   "host": "portal.loshaitises-demo.test",
+   "kind": "cert_expiring",
+   "data": {
+    "days": 9
+   }
+  },
+  {
+   "id": "crm.loshaitises-demo.test:headers",
+   "severity": "bajo",
+   "host": "crm.loshaitises-demo.test",
+   "kind": "headers_missing",
+   "data": {
+    "missing": [
+     "HSTS",
+     "CSP"
+    ]
+   }
+  },
+  {
+   "id": "portal.loshaitises-demo.test:headers",
+   "severity": "bajo",
+   "host": "portal.loshaitises-demo.test",
+   "kind": "headers_missing",
+   "data": {
+    "missing": [
+     "CSP"
+    ]
+   }
+  }
+ ],
+ "ct_wildcard": false,
+ "client": "los-haitises",
+ "client_name": "Inmobiliaria Los Haitises (demo)"
+}

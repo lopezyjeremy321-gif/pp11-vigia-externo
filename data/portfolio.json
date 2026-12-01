@@ -1,0 +1,659 @@
+{
+ "msp": {
+  "name": "Caribe IT Partners (demo)",
+  "short": "CITP",
+  "contact": "soporte@caribeit-demo.test",
+  "color": "#0f6b52"
+ },
+ "clients": [
+  {
+   "id": "los-haitises",
+   "name": "Inmobiliaria Los Haitises (demo)",
+   "domain": "loshaitises-demo.test",
+   "latest": {
+    "domain": "loshaitises-demo.test",
+    "date": "2026-11-15",
+    "assets": [
+     {
+      "host": "blog-viejo.loshaitises-demo.test",
+      "cname": "loshaitises-blog.herokuapp.com",
+      "a": [],
+      "resolves": true
+     },
+     {
+      "host": "crm.loshaitises-demo.test",
+      "cname": null,
+      "a": [],
+      "resolves": false
+     },
+     {
+      "host": "loshaitises-demo.test",
+      "cname": null,
+      "a": [
+       "192.0.2.20"
+      ],
+      "resolves": true,
+      "cert_days": 66
+     },
+     {
+      "host": "mail.loshaitises-demo.test",
+      "cname": null,
+      "a": [
+       "192.0.2.21"
+      ],
+      "resolves": true
+     },
+     {
+      "host": "portal.loshaitises-demo.test",
+      "cname": null,
+      "a": [
+       "192.0.2.23"
+      ],
+      "resolves": true,
+      "cert_days": 78
+     },
+     {
+      "host": "soporte.loshaitises-demo.test",
+      "cname": null,
+      "a": [
+       "192.0.2.25"
+      ],
+      "resolves": true,
+      "cert_days": 196,
+      "product": "ConnectWise ScreenConnect 23.9.7"
+     },
+     {
+      "host": "vpn.loshaitises-demo.test",
+      "cname": null,
+      "a": [
+       "192.0.2.22"
+      ],
+      "resolves": true,
+      "cert_days": 107,
+      "product": "Fortinet FortiOS 7.2.8"
+     },
+     {
+      "host": "www.loshaitises-demo.test",
+      "cname": null,
+      "a": [
+       "192.0.2.20"
+      ],
+      "resolves": true,
+      "cert_days": 66
+     }
+    ],
+    "findings": [
+     {
+      "id": "blog-viejo.loshaitises-demo.test:dangling",
+      "severity": "critico",
+      "host": "blog-viejo.loshaitises-demo.test",
+      "kind": "dangling_cname",
+      "data": {
+       "target": "loshaitises-blog.herokuapp.com"
+      }
+     },
+     {
+      "id": "soporte.loshaitises-demo.test:CVE-2024-1709",
+      "severity": "critico",
+      "host": "soporte.loshaitises-demo.test",
+      "kind": "kev_exposed",
+      "data": {
+       "cve": "CVE-2024-1709",
+       "name": "ConnectWise ScreenConnect Authentication Bypass Vulnerability",
+       "date_added": "2024-02-22",
+       "ransomware": "Known",
+       "fixed_in": "23.9.8",
+       "product": "ConnectWise ScreenConnect 23.9.7"
+      }
+     },
+     {
+      "id": "loshaitises-demo.test:dmarc",
+      "severity": "medio",
+      "host": "loshaitises-demo.test",
+      "kind": "dmarc_none",
+      "data": {}
+     },
+     {
+      "id": "portal.loshaitises-demo.test:headers",
+      "severity": "bajo",
+      "host": "portal.loshaitises-demo.test",
+      "kind": "headers_missing",
+      "data": {
+       "missing": [
+        "CSP"
+       ]
+      }
+     }
+    ],
+    "ct_wildcard": false,
+    "client": "los-haitises",
+    "client_name": "Inmobiliaria Los Haitises (demo)"
+   },
+   "previous": {
+    "domain": "loshaitises-demo.test",
+    "date": "2026-10-15",
+    "assets": [
+     {
+      "host": "blog-viejo.loshaitises-demo.test",
+      "cname": "loshaitises-blog.herokuapp.com",
+      "a": [],
+      "resolves": true
+     },
+     {
+      "host": "crm.loshaitises-demo.test",
+      "cname": null,
+      "a": [
+       "192.0.2.24"
+      ],
+      "resolves": true,
+      "cert_days": 119
+     },
+     {
+      "host": "loshaitises-demo.test",
+      "cname": null,
+      "a": [
+       "192.0.2.20"
+      ],
+      "resolves": true,
+      "cert_days": 97
+     },
+     {
+      "host": "mail.loshaitises-demo.test",
+      "cname": null,
+      "a": [
+       "192.0.2.21"
+      ],
+      "resolves": true
+     },
+     {
+      "host": "portal.loshaitises-demo.test",
+      "cname": null,
+      "a": [
+       "192.0.2.23"
+      ],
+      "resolves": true,
+      "cert_days": 9
+     },
+     {
+      "host": "vpn.loshaitises-demo.test",
+      "cname": null,
+      "a": [
+       "192.0.2.22"
+      ],
+      "resolves": true,
+      "cert_days": 138,
+      "product": "Fortinet FortiOS 7.2.4"
+     },
+     {
+      "host": "www.loshaitises-demo.test",
+      "cname": null,
+      "a": [
+       "192.0.2.20"
+      ],
+      "resolves": true,
+      "cert_days": 97
+     }
+    ],
+    "findings": [
+     {
+      "id": "blog-viejo.loshaitises-demo.test:dangling",
+      "severity": "critico",
+      "host": "blog-viejo.loshaitises-demo.test",
+      "kind": "dangling_cname",
+      "data": {
+       "target": "loshaitises-blog.herokuapp.com"
+      }
+     },
+     {
+      "id": "vpn.loshaitises-demo.test:CVE-2024-21762",
+      "severity": "critico",
+      "host": "vpn.loshaitises-demo.test",
+      "kind": "kev_exposed",
+      "data": {
+       "cve": "CVE-2024-21762",
+       "name": "Fortinet FortiOS Out-of-Bound Write Vulnerability",
+       "date_added": "2024-02-09",
+       "ransomware": "Known",
+       "fixed_in": "7.4.3 / 7.2.7 / 7.0.14 / 6.4.15 / 6.2.16",
+       "product": "Fortinet FortiOS 7.2.4"
+      }
+     },
+     {
+      "id": "loshaitises-demo.test:dmarc",
+      "severity": "alto",
+      "host": "loshaitises-demo.test",
+      "kind": "dmarc_missing",
+      "data": {}
+     },
+     {
+      "id": "portal.loshaitises-demo.test:cert",
+      "severity": "medio",
+      "host": "portal.loshaitises-demo.test",
+      "kind": "cert_expiring",
+      "data": {
+       "days": 9
+      }
+     },
+     {
+      "id": "crm.loshaitises-demo.test:headers",
+      "severity": "bajo",
+      "host": "crm.loshaitises-demo.test",
+      "kind": "headers_missing",
+      "data": {
+       "missing": [
+        "HSTS",
+        "CSP"
+       ]
+      }
+     },
+     {
+      "id": "portal.loshaitises-demo.test:headers",
+      "severity": "bajo",
+      "host": "portal.loshaitises-demo.test",
+      "kind": "headers_missing",
+      "data": {
+       "missing": [
+        "CSP"
+       ]
+      }
+     }
+    ],
+    "ct_wildcard": false,
+    "client": "los-haitises",
+    "client_name": "Inmobiliaria Los Haitises (demo)"
+   },
+   "diff": {
+    "assets_new": [
+     "soporte.loshaitises-demo.test"
+    ],
+    "assets_gone": [
+     "crm.loshaitises-demo.test"
+    ],
+    "findings_new": [
+     {
+      "id": "soporte.loshaitises-demo.test:CVE-2024-1709",
+      "severity": "critico",
+      "host": "soporte.loshaitises-demo.test",
+      "kind": "kev_exposed",
+      "data": {
+       "cve": "CVE-2024-1709",
+       "name": "ConnectWise ScreenConnect Authentication Bypass Vulnerability",
+       "date_added": "2024-02-22",
+       "ransomware": "Known",
+       "fixed_in": "23.9.8",
+       "product": "ConnectWise ScreenConnect 23.9.7"
+      }
+     }
+    ],
+    "findings_fixed": [
+     {
+      "id": "crm.loshaitises-demo.test:headers",
+      "severity": "bajo",
+      "host": "crm.loshaitises-demo.test",
+      "kind": "headers_missing",
+      "data": {
+       "missing": [
+        "HSTS",
+        "CSP"
+       ]
+      }
+     },
+     {
+      "id": "portal.loshaitises-demo.test:cert",
+      "severity": "medio",
+      "host": "portal.loshaitises-demo.test",
+      "kind": "cert_expiring",
+      "data": {
+       "days": 9
+      }
+     },
+     {
+      "id": "vpn.loshaitises-demo.test:CVE-2024-21762",
+      "severity": "critico",
+      "host": "vpn.loshaitises-demo.test",
+      "kind": "kev_exposed",
+      "data": {
+       "cve": "CVE-2024-21762",
+       "name": "Fortinet FortiOS Out-of-Bound Write Vulnerability",
+       "date_added": "2024-02-09",
+       "ransomware": "Known",
+       "fixed_in": "7.4.3 / 7.2.7 / 7.0.14 / 6.4.15 / 6.2.16",
+       "product": "Fortinet FortiOS 7.2.4"
+      }
+     }
+    ],
+    "findings_still_open": [
+     {
+      "id": "blog-viejo.loshaitises-demo.test:dangling",
+      "severity": "critico",
+      "host": "blog-viejo.loshaitises-demo.test",
+      "kind": "dangling_cname",
+      "data": {
+       "target": "loshaitises-blog.herokuapp.com"
+      }
+     },
+     {
+      "id": "loshaitises-demo.test:dmarc",
+      "severity": "medio",
+      "host": "loshaitises-demo.test",
+      "kind": "dmarc_none",
+      "data": {}
+     },
+     {
+      "id": "portal.loshaitises-demo.test:headers",
+      "severity": "bajo",
+      "host": "portal.loshaitises-demo.test",
+      "kind": "headers_missing",
+      "data": {
+       "missing": [
+        "CSP"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "sonrisa-caribe",
+   "name": "Clínica Dental Sonrisa Caribe (demo)",
+   "domain": "sonrisacaribe-demo.test",
+   "latest": {
+    "domain": "sonrisacaribe-demo.test",
+    "date": "2026-11-15",
+    "assets": [
+     {
+      "host": "citas.sonrisacaribe-demo.test",
+      "cname": null,
+      "a": [
+       "198.51.100.12"
+      ],
+      "resolves": true,
+      "cert_days": 331
+     },
+     {
+      "host": "gateway.sonrisacaribe-demo.test",
+      "cname": null,
+      "a": [
+       "198.51.100.11"
+      ],
+      "resolves": true,
+      "cert_days": 212,
+      "product": "Citrix NetScaler 13.1-49.15"
+     },
+     {
+      "host": "sonrisacaribe-demo.test",
+      "cname": null,
+      "a": [
+       "198.51.100.10"
+      ],
+      "resolves": true,
+      "cert_days": 137
+     },
+     {
+      "host": "staging.sonrisacaribe-demo.test",
+      "cname": "sonrisa-staging.azurewebsites.net",
+      "a": [],
+      "resolves": true
+     },
+     {
+      "host": "www.sonrisacaribe-demo.test",
+      "cname": null,
+      "a": [
+       "198.51.100.10"
+      ],
+      "resolves": true,
+      "cert_days": 137
+     }
+    ],
+    "findings": [
+     {
+      "id": "staging.sonrisacaribe-demo.test:dangling",
+      "severity": "critico",
+      "host": "staging.sonrisacaribe-demo.test",
+      "kind": "dangling_cname",
+      "data": {
+       "target": "sonrisa-staging.azurewebsites.net"
+      }
+     }
+    ],
+    "ct_wildcard": false,
+    "client": "sonrisa-caribe",
+    "client_name": "Clínica Dental Sonrisa Caribe (demo)"
+   },
+   "previous": {
+    "domain": "sonrisacaribe-demo.test",
+    "date": "2026-10-15",
+    "assets": [
+     {
+      "host": "citas.sonrisacaribe-demo.test",
+      "cname": null,
+      "a": [
+       "198.51.100.12"
+      ],
+      "resolves": true,
+      "cert_days": -3
+     },
+     {
+      "host": "gateway.sonrisacaribe-demo.test",
+      "cname": null,
+      "a": [
+       "198.51.100.11"
+      ],
+      "resolves": true,
+      "cert_days": 243,
+      "product": "Citrix NetScaler 13.1-48.47"
+     },
+     {
+      "host": "sonrisacaribe-demo.test",
+      "cname": null,
+      "a": [
+       "198.51.100.10"
+      ],
+      "resolves": true,
+      "cert_days": 168
+     },
+     {
+      "host": "www.sonrisacaribe-demo.test",
+      "cname": null,
+      "a": [
+       "198.51.100.10"
+      ],
+      "resolves": true,
+      "cert_days": 168
+     }
+    ],
+    "findings": [
+     {
+      "id": "gateway.sonrisacaribe-demo.test:CVE-2023-4966",
+      "severity": "critico",
+      "host": "gateway.sonrisacaribe-demo.test",
+      "kind": "kev_exposed",
+      "data": {
+       "cve": "CVE-2023-4966",
+       "name": "Citrix NetScaler ADC and NetScaler Gateway Buffer Overflow Vulnerability",
+       "date_added": "2023-10-18",
+       "ransomware": "Known",
+       "fixed_in": "14.1-8.50 / 13.1-49.15 / 13.0-92.19",
+       "product": "Citrix NetScaler 13.1-48.47"
+      }
+     },
+     {
+      "id": "citas.sonrisacaribe-demo.test:cert",
+      "severity": "alto",
+      "host": "citas.sonrisacaribe-demo.test",
+      "kind": "cert_expired",
+      "data": {
+       "days": -3
+      }
+     }
+    ],
+    "ct_wildcard": false,
+    "client": "sonrisa-caribe",
+    "client_name": "Clínica Dental Sonrisa Caribe (demo)"
+   },
+   "diff": {
+    "assets_new": [
+     "staging.sonrisacaribe-demo.test"
+    ],
+    "assets_gone": [],
+    "findings_new": [
+     {
+      "id": "staging.sonrisacaribe-demo.test:dangling",
+      "severity": "critico",
+      "host": "staging.sonrisacaribe-demo.test",
+      "kind": "dangling_cname",
+      "data": {
+       "target": "sonrisa-staging.azurewebsites.net"
+      }
+     }
+    ],
+    "findings_fixed": [
+     {
+      "id": "citas.sonrisacaribe-demo.test:cert",
+      "severity": "alto",
+      "host": "citas.sonrisacaribe-demo.test",
+      "kind": "cert_expired",
+      "data": {
+       "days": -3
+      }
+     },
+     {
+      "id": "gateway.sonrisacaribe-demo.test:CVE-2023-4966",
+      "severity": "critico",
+      "host": "gateway.sonrisacaribe-demo.test",
+      "kind": "kev_exposed",
+      "data": {
+       "cve": "CVE-2023-4966",
+       "name": "Citrix NetScaler ADC and NetScaler Gateway Buffer Overflow Vulnerability",
+       "date_added": "2023-10-18",
+       "ransomware": "Known",
+       "fixed_in": "14.1-8.50 / 13.1-49.15 / 13.0-92.19",
+       "product": "Citrix NetScaler 13.1-48.47"
+      }
+     }
+    ],
+    "findings_still_open": []
+   }
+  },
+  {
+   "id": "el-cibao",
+   "name": "Ferretería El Cibao (demo)",
+   "domain": "elcibao-demo.test",
+   "latest": {
+    "domain": "elcibao-demo.test",
+    "date": "2026-11-15",
+    "assets": [
+     {
+      "host": "elcibao-demo.test",
+      "cname": null,
+      "a": [
+       "203.0.113.30"
+      ],
+      "resolves": true,
+      "cert_days": 79
+     },
+     {
+      "host": "tienda.elcibao-demo.test",
+      "cname": null,
+      "a": [
+       "203.0.113.31"
+      ],
+      "resolves": true,
+      "cert_days": 72
+     },
+     {
+      "host": "www.elcibao-demo.test",
+      "cname": null,
+      "a": [
+       "203.0.113.30"
+      ],
+      "resolves": true,
+      "cert_days": 79
+     }
+    ],
+    "findings": [],
+    "ct_wildcard": false,
+    "client": "el-cibao",
+    "client_name": "Ferretería El Cibao (demo)"
+   },
+   "previous": {
+    "domain": "elcibao-demo.test",
+    "date": "2026-10-15",
+    "assets": [
+     {
+      "host": "elcibao-demo.test",
+      "cname": null,
+      "a": [
+       "203.0.113.30"
+      ],
+      "resolves": true,
+      "cert_days": 110
+     },
+     {
+      "host": "tienda.elcibao-demo.test",
+      "cname": null,
+      "a": [
+       "203.0.113.31"
+      ],
+      "resolves": true,
+      "cert_days": 12
+     },
+     {
+      "host": "www.elcibao-demo.test",
+      "cname": null,
+      "a": [
+       "203.0.113.30"
+      ],
+      "resolves": true,
+      "cert_days": 110
+     }
+    ],
+    "findings": [
+     {
+      "id": "elcibao-demo.test:spf",
+      "severity": "medio",
+      "host": "elcibao-demo.test",
+      "kind": "spf_missing",
+      "data": {}
+     },
+     {
+      "id": "tienda.elcibao-demo.test:cert",
+      "severity": "medio",
+      "host": "tienda.elcibao-demo.test",
+      "kind": "cert_expiring",
+      "data": {
+       "days": 12
+      }
+     }
+    ],
+    "ct_wildcard": false,
+    "client": "el-cibao",
+    "client_name": "Ferretería El Cibao (demo)"
+   },
+   "diff": {
+    "assets_new": [],
+    "assets_gone": [],
+    "findings_new": [],
+    "findings_fixed": [
+     {
+      "id": "elcibao-demo.test:spf",
+      "severity": "medio",
+      "host": "elcibao-demo.test",
+      "kind": "spf_missing",
+      "data": {}
+     },
+     {
+      "id": "tienda.elcibao-demo.test:cert",
+      "severity": "medio",
+      "host": "tienda.elcibao-demo.test",
+      "kind": "cert_expiring",
+      "data": {
+       "days": 12
+      }
+     }
+    ],
+    "findings_still_open": []
+   }
+  }
+ ]
+}

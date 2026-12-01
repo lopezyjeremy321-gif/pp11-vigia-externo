@@ -1,0 +1,37 @@
+{
+ "msp": {
+  "name": "Caribe IT Partners (demo)",
+  "short": "CITP",
+  "contact": "soporte@caribeit-demo.test",
+  "color": "#0f6b52"
+ },
+ "clients": [
+  {
+   "id": "los-haitises",
+   "name": "Inmobiliaria Los Haitises (demo)",
+   "domain": "loshaitises-demo.test",
+   "months": [
+    "2026-10-15",
+    "2026-11-15"
+   ]
+  },
+  {
+   "id": "sonrisa-caribe",
+   "name": "Clínica Dental Sonrisa Caribe (demo)",
+   "domain": "sonrisacaribe-demo.test",
+   "months": [
+    "2026-10-15",
+    "2026-11-15"
+   ]
+  },
+  {
+   "id": "el-cibao",
+   "name": "Ferretería El Cibao (demo)",
+   "domain": "elcibao-demo.test",
+   "months": [
+    "2026-10-15",
+    "2026-11-15"
+   ]
+  }
+ ]
+}

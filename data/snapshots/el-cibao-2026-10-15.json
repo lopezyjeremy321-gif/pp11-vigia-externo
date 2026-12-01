@@ -1,0 +1,54 @@
+{
+ "domain": "elcibao-demo.test",
+ "date": "2026-10-15",
+ "assets": [
+  {
+   "host": "elcibao-demo.test",
+   "cname": null,
+   "a": [
+    "203.0.113.30"
+   ],
+   "resolves": true,
+   "cert_days": 110
+  },
+  {
+   "host": "tienda.elcibao-demo.test",
+   "cname": null,
+   "a": [
+    "203.0.113.31"
+   ],
+   "resolves": true,
+   "cert_days": 12
+  },
+  {
+   "host": "www.elcibao-demo.test",
+   "cname": null,
+   "a": [
+    "203.0.113.30"
+   ],
+   "resolves": true,
+   "cert_days": 110
+  }
+ ],
+ "findings": [
+  {
+   "id": "elcibao-demo.test:spf",
+   "severity": "medio",
+   "host": "elcibao-demo.test",
+   "kind": "spf_missing",
+   "data": {}
+  },
+  {
+   "id": "tienda.elcibao-demo.test:cert",
+   "severity": "medio",
+   "host": "tienda.elcibao-demo.test",
+   "kind": "cert_expiring",
+   "data": {
+    "days": 12
+   }
+  }
+ ],
+ "ct_wildcard": false,
+ "client": "el-cibao",
+ "client_name": "Ferretería El Cibao (demo)"
+}

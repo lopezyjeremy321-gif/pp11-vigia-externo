@@ -1,0 +1,63 @@
+{
+ "domain": "sonrisacaribe-demo.test",
+ "date": "2026-11-15",
+ "assets": [
+  {
+   "host": "citas.sonrisacaribe-demo.test",
+   "cname": null,
+   "a": [
+    "198.51.100.12"
+   ],
+   "resolves": true,
+   "cert_days": 331
+  },
+  {
+   "host": "gateway.sonrisacaribe-demo.test",
+   "cname": null,
+   "a": [
+    "198.51.100.11"
+   ],
+   "resolves": true,
+   "cert_days": 212,
+   "product": "Citrix NetScaler 13.1-49.15"
+  },
+  {
+   "host": "sonrisacaribe-demo.test",
+   "cname": null,
+   "a": [
+    "198.51.100.10"
+   ],
+   "resolves": true,
+   "cert_days": 137
+  },
+  {
+   "host": "staging.sonrisacaribe-demo.test",
+   "cname": "sonrisa-staging.azurewebsites.net",
+   "a": [],
+   "resolves": true
+  },
+  {
+   "host": "www.sonrisacaribe-demo.test",
+   "cname": null,
+   "a": [
+    "198.51.100.10"
+   ],
+   "resolves": true,
+   "cert_days": 137
+  }
+ ],
+ "findings": [
+  {
+   "id": "staging.sonrisacaribe-demo.test:dangling",
+   "severity": "critico",
+   "host": "staging.sonrisacaribe-demo.test",
+   "kind": "dangling_cname",
+   "data": {
+    "target": "sonrisa-staging.azurewebsites.net"
+   }
+  }
+ ],
+ "ct_wildcard": false,
+ "client": "sonrisa-caribe",
+ "client_name": "Clínica Dental Sonrisa Caribe (demo)"
+}

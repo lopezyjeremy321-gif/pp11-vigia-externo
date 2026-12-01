@@ -1,0 +1,112 @@
+{
+ "date": "2026-11-15",
+ "ct": [
+  "loshaitises-demo.test",
+  "www.loshaitises-demo.test",
+  "mail.loshaitises-demo.test",
+  "vpn.loshaitises-demo.test",
+  "portal.loshaitises-demo.test",
+  "blog-viejo.loshaitises-demo.test",
+  "crm.loshaitises-demo.test",
+  "soporte.loshaitises-demo.test"
+ ],
+ "dns": {
+  "loshaitises-demo.test": {
+   "A": [
+    "192.0.2.20"
+   ],
+   "TXT": [
+    "v=spf1 include:_spf.google.com ~all"
+   ]
+  },
+  "_dmarc.loshaitises-demo.test": {
+   "TXT": [
+    "v=DMARC1; p=none; rua=mailto:dmarc@loshaitises-demo.test"
+   ]
+  },
+  "www.loshaitises-demo.test": {
+   "A": [
+    "192.0.2.20"
+   ]
+  },
+  "mail.loshaitises-demo.test": {
+   "A": [
+    "192.0.2.21"
+   ]
+  },
+  "vpn.loshaitises-demo.test": {
+   "A": [
+    "192.0.2.22"
+   ]
+  },
+  "portal.loshaitises-demo.test": {
+   "A": [
+    "192.0.2.23"
+   ]
+  },
+  "blog-viejo.loshaitises-demo.test": {
+   "CNAME": [
+    "loshaitises-blog.herokuapp.com"
+   ]
+  },
+  "soporte.loshaitises-demo.test": {
+   "A": [
+    "192.0.2.25"
+   ]
+  }
+ },
+ "http": {
+  "loshaitises-demo.test": {
+   "status": 200,
+   "cert_not_after": "2027-01-20",
+   "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "default-src 'self'",
+    "x-content-type-options": "nosniff"
+   }
+  },
+  "www.loshaitises-demo.test": {
+   "status": 200,
+   "cert_not_after": "2027-01-20",
+   "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "default-src 'self'",
+    "x-content-type-options": "nosniff"
+   }
+  },
+  "vpn.loshaitises-demo.test": {
+   "status": 200,
+   "cert_not_after": "2027-03-02",
+   "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "default-src 'self'",
+    "x-content-type-options": "nosniff"
+   },
+   "product": {
+    "name": "fortios",
+    "version": "7.2.8"
+   }
+  },
+  "portal.loshaitises-demo.test": {
+   "status": 200,
+   "cert_not_after": "2027-02-01",
+   "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "x-content-type-options": "nosniff"
+   }
+  },
+  "soporte.loshaitises-demo.test": {
+   "status": 200,
+   "cert_not_after": "2027-05-30",
+   "headers": {
+    "strict-transport-security": "max-age=31536000",
+    "content-security-policy": "default-src 'self'",
+    "x-content-type-options": "nosniff"
+   },
+   "product": {
+    "name": "screenconnect",
+    "version": "23.9.7"
+   }
+  }
+ }
+}

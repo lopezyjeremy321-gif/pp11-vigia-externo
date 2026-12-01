@@ -1,0 +1,119 @@
+{
+ "domain": "loshaitises-demo.test",
+ "date": "2026-11-15",
+ "assets": [
+  {
+   "host": "blog-viejo.loshaitises-demo.test",
+   "cname": "loshaitises-blog.herokuapp.com",
+   "a": [],
+   "resolves": true
+  },
+  {
+   "host": "crm.loshaitises-demo.test",
+   "cname": null,
+   "a": [],
+   "resolves": false
+  },
+  {
+   "host": "loshaitises-demo.test",
+   "cname": null,
+   "a": [
+    "192.0.2.20"
+   ],
+   "resolves": true,
+   "cert_days": 66
+  },
+  {
+   "host": "mail.loshaitises-demo.test",
+   "cname": null,
+   "a": [
+    "192.0.2.21"
+   ],
+   "resolves": true
+  },
+  {
+   "host": "portal.loshaitises-demo.test",
+   "cname": null,
+   "a": [
+    "192.0.2.23"
+   ],
+   "resolves": true,
+   "cert_days": 78
+  },
+  {
+   "host": "soporte.loshaitises-demo.test",
+   "cname": null,
+   "a": [
+    "192.0.2.25"
+   ],
+   "resolves": true,
+   "cert_days": 196,
+   "product": "ConnectWise ScreenConnect 23.9.7"
+  },
+  {
+   "host": "vpn.loshaitises-demo.test",
+   "cname": null,
+   "a": [
+    "192.0.2.22"
+   ],
+   "resolves": true,
+   "cert_days": 107,
+   "product": "Fortinet FortiOS 7.2.8"
+  },
+  {
+   "host": "www.loshaitises-demo.test",
+   "cname": null,
+   "a": [
+    "192.0.2.20"
+   ],
+   "resolves": true,
+   "cert_days": 66
+  }
+ ],
+ "findings": [
+  {
+   "id": "blog-viejo.loshaitises-demo.test:dangling",
+   "severity": "critico",
+   "host": "blog-viejo.loshaitises-demo.test",
+   "kind": "dangling_cname",
+   "data": {
+    "target": "loshaitises-blog.herokuapp.com"
+   }
+  },
+  {
+   "id": "soporte.loshaitises-demo.test:CVE-2024-1709",
+   "severity": "critico",
+   "host": "soporte.loshaitises-demo.test",
+   "kind": "kev_exposed",
+   "data": {
+    "cve": "CVE-2024-1709",
+    "name": "ConnectWise ScreenConnect Authentication Bypass Vulnerability",
+    "date_added": "2024-02-22",
+    "ransomware": "Known",
+    "fixed_in": "23.9.8",
+    "product": "ConnectWise ScreenConnect 23.9.7"
+   }
+  },
+  {
+   "id": "loshaitises-demo.test:dmarc",
+   "severity": "medio",
+   "host": "loshaitises-demo.test",
+   "kind": "dmarc_none",
+   "data": {}
+  },
+  {
+   "id": "portal.loshaitises-demo.test:headers",
+   "severity": "bajo",
+   "host": "portal.loshaitises-demo.test",
+   "kind": "headers_missing",
+   "data": {
+    "missing": [
+     "CSP"
+    ]
+   }
+  }
+ ],
+ "ct_wildcard": false,
+ "client": "los-haitises",
+ "client_name": "Inmobiliaria Los Haitises (demo)"
+}

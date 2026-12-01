@@ -1,0 +1,71 @@
+{
+ "domain": "sonrisacaribe-demo.test",
+ "date": "2026-10-15",
+ "assets": [
+  {
+   "host": "citas.sonrisacaribe-demo.test",
+   "cname": null,
+   "a": [
+    "198.51.100.12"
+   ],
+   "resolves": true,
+   "cert_days": -3
+  },
+  {
+   "host": "gateway.sonrisacaribe-demo.test",
+   "cname": null,
+   "a": [
+    "198.51.100.11"
+   ],
+   "resolves": true,
+   "cert_days": 243,
+   "product": "Citrix NetScaler 13.1-48.47"
+  },
+  {
+   "host": "sonrisacaribe-demo.test",
+   "cname": null,
+   "a": [
+    "198.51.100.10"
+   ],
+   "resolves": true,
+   "cert_days": 168
+  },
+  {
+   "host": "www.sonrisacaribe-demo.test",
+   "cname": null,
+   "a": [
+    "198.51.100.10"
+   ],
+   "resolves": true,
+   "cert_days": 168
+  }
+ ],
+ "findings": [
+  {
+   "id": "gateway.sonrisacaribe-demo.test:CVE-2023-4966",
+   "severity": "critico",
+   "host": "gateway.sonrisacaribe-demo.test",
+   "kind": "kev_exposed",
+   "data": {
+    "cve": "CVE-2023-4966",
+    "name": "Citrix NetScaler ADC and NetScaler Gateway Buffer Overflow Vulnerability",
+    "date_added": "2023-10-18",
+    "ransomware": "Known",
+    "fixed_in": "14.1-8.50 / 13.1-49.15 / 13.0-92.19",
+    "product": "Citrix NetScaler 13.1-48.47"
+   }
+  },
+  {
+   "id": "citas.sonrisacaribe-demo.test:cert",
+   "severity": "alto",
+   "host": "citas.sonrisacaribe-demo.test",
+   "kind": "cert_expired",
+   "data": {
+    "days": -3
+   }
+  }
+ ],
+ "ct_wildcard": false,
+ "client": "sonrisa-caribe",
+ "client_name": "Clínica Dental Sonrisa Caribe (demo)"
+}
