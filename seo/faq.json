@@ -2,11 +2,11 @@
   "/": [
     {
       "q": "Is this external attack surface monitoring a penetration test?",
-      "a": "No, it is passive. It finds subdomains in public certificate logs plus the inventory the MSP already knows, without guessing names, and checks what is visible from the internet."
+      "a": "No, it is passive. It finds subdomains in the public TLS transparency logs plus the inventory the MSP already knows, without guessing names, and checks only what is visible from the internet."
     },
     {
       "q": "What does the monthly external scan check on each client domain?",
-      "a": "Email (SPF, DMARC), certificates, browser protections and dangling DNS records. If an edge device shows a version with a flaw in CISA's KEV catalog of actively exploited flaws, it is flagged critical."
+      "a": "Email (SPF, DMARC), TLS expiry, browser protections and dangling DNS records. If an edge device shows a version with a flaw in CISA's KEV catalog of actively exploited flaws, it is flagged critical."
     },
     {
       "q": "Can I deliver the monitoring reports to my MSP clients under my own brand?",
@@ -17,12 +17,188 @@
       "a": "Yes. It only runs with written authorization from each domain owner."
     },
     {
-      "q": "Why does the monitor accept a domain inventory if it already reads certificate logs?",
-      "a": "Because wildcard certificates hide subdomains from public logs, which showed up when I ran it live on 2 of my own domains. Software versions are only visible when a service exposes them; a Shodan or Censys source is not connected yet."
+      "q": "Why does the monitor accept a domain inventory if it already reads the public TLS logs?",
+      "a": "Because with a wildcard TLS setup, subdomains do not show up in the public logs, as seen when I ran it live on 2 of my own domains. Software versions are only visible when a service exposes them; a Shodan or Censys source is not connected yet."
     },
     {
       "q": "How well did it detect risks in testing?",
       "a": "In the lab, with 3 fictional clients over 2 months, it detected all 15 seeded risks, including two dangling records, with no false positives, and all 3 month-over-month diffs were correct."
+    },
+    {
+      "q": "What is an external attack surface, in plain words?",
+      "a": "It is everything about a company that anyone on the internet can see and reach: domains, subdomains, websites, VPN or remote-access portals and the email setup. The monitor looks at that outside view, not inside the network."
+    },
+    {
+      "q": "What exactly does the passive check do on each host?",
+      "a": "It reads public TLS transparency logs and public DNS, makes one HTTPS visit per host to read its security headers and TLS expiry date, and compares any visible software version with the CISA KEV catalog."
+    },
+    {
+      "q": "What does the monitor deliberately not do?",
+      "a": "No port scanning, no subdomain brute force, no fuzzing, no exploitation, no password tests and no social engineering. Any active test would need a separate authorization."
+    },
+    {
+      "q": "Will you scan my prospects' domains so I can use the findings to sell to them?",
+      "a": "No, prospects are never scanned to sell to them. Only domains whose owner has signed a written authorization are monitored."
+    },
+    {
+      "q": "Is there a template for the written authorization from each domain owner?",
+      "a": "Yes, the repo includes a scope authorization template listing authorized domains, the optional declared inventory, validity dates, what is and is not included, and a contact for critical findings. It is a guide, not legal advice."
+    },
+    {
+      "q": "What happens if the monitor finds something critical on a client's domain?",
+      "a": "The authorization template names a contact for critical findings and proposes notifying them within 24 hours. In the report it appears at the top of the This week list with the owner and the deadline."
+    },
+    {
+      "q": "What is a dangling DNS record and why is it rated critical?",
+      "a": "It is a subdomain that still points, through a CNAME, to a third-party service that no longer exists. Someone could claim that service and publish content under the company's name, for example a fake login page."
+    },
+    {
+      "q": "Which third-party services does the subdomain takeover check cover?",
+      "a": "CNAMEs pointing to services such as Heroku, Azure, Amazon S3, GitHub Pages, Netlify, Vercel or Shopify when the target no longer exists."
+    },
+    {
+      "q": "How do I fix a dangling subdomain that the report flags?",
+      "a": "Usually by deleting the DNS record that points to the service that no longer exists, which falls to whoever manages DNS; the report names the record and its target."
+    },
+    {
+      "q": "What is the CISA KEV catalog?",
+      "a": "It is the list of Known Exploited Vulnerabilities that the US cybersecurity agency CISA keeps of flaws used in real attacks. The lab used the official catalog, with 1,810 entries at the time."
+    },
+    {
+      "q": "Why are edge devices like VPNs and remote access tools treated as top priority?",
+      "a": "Because they face the internet directly, and several of the flaws most used in real attacks, listed in the KEV catalog, affect VPNs and remote access. A visible vulnerable version there is flagged critical."
+    },
+    {
+      "q": "Which products does the KEV cross-check currently recognize?",
+      "a": "The lab matches Fortinet FortiOS, Citrix NetScaler and ConnectWise ScreenConnect, with affected version ranges taken from each vendor's advisory, because KEV itself does not list versions."
+    },
+    {
+      "q": "Does a KEV finding mean my client has been hacked?",
+      "a": "No, it means a publicly visible version matches a flaw being exploited in the wild; the report says to update and to check for signs of intrusion with the vendor's guide, never that the company is compromised."
+    },
+    {
+      "q": "What is the difference between DMARC p=none, quarantine and reject?",
+      "a": "With p=none, receivers only report; fake mail in your name still reaches inboxes. Quarantine asks them to send failing mail to spam, and reject asks them to refuse it. The report suggests moving up in stages."
+    },
+    {
+      "q": "What happens if a client's domain has no DMARC record?",
+      "a": "It is flagged high: anyone could send email pretending to be the company, such as fake invoices to its customers. The suggested fix is a DMARC record in monitoring mode with reports, then a plan to move to reject."
+    },
+    {
+      "q": "Will moving DMARC to quarantine break my client's legitimate email?",
+      "a": "It can if legitimate senders are not set up yet, which is why the report says to review the DMARC reports and fix those senders first, then tighten the policy in stages."
+    },
+    {
+      "q": "Does the monitor check SPF?",
+      "a": "Yes, a domain without an SPF record is flagged medium, since SPF tells receiving servers which servers may send mail for the domain."
+    },
+    {
+      "q": "When does an expiring TLS setup show up in the report?",
+      "a": "When it expires within 14 days it is flagged medium, and once it has already expired it is flagged high; the report also lists the days left for each host."
+    },
+    {
+      "q": "Which browser security headers does it look for?",
+      "a": "HSTS, Content-Security-Policy and X-Content-Type-Options (nosniff). Missing ones are a low-severity finding: free defenses the browser applies if the site asks for them."
+    },
+    {
+      "q": "How are findings prioritized in the report?",
+      "a": "By severity, critical, high, medium and low, with a deadline in plain words such as today, this month or when possible, and the person responsible, such as whoever manages DNS or the IT provider."
+    },
+    {
+      "q": "What does the This week section of the report contain?",
+      "a": "The few actions that matter most right now, each with what to do, who does it and by when, so the business owner does not have to read the whole report to act."
+    },
+    {
+      "q": "What does the month-over-month comparison show?",
+      "a": "New and resolved findings plus new and vanished assets since the previous month. An asset counts as active when it resolves in DNS that month, because transparency logs never forget old names."
+    },
+    {
+      "q": "Who is the monthly report written for?",
+      "a": "For the small business owner, in plain language: why each finding matters, what to do and who does it. Technical details such as hosts and versions are kept in a table for the IT provider."
+    },
+    {
+      "q": "In what languages and formats is the report delivered?",
+      "a": "In English and Spanish, as an HTML page and a PDF, with the MSP's brand."
+    },
+    {
+      "q": "How does the white-label branding work?",
+      "a": "A brand stylesheet is generated from the MSP's settings, with the text color chosen automatically for contrast; the sample report shows the fictional MSP's name and support email instead of mine."
+    },
+    {
+      "q": "What does the MSP panel show?",
+      "a": "All of the MSP's clients in one view: assets, open findings by severity, new and resolved since last month, and a link to each report in HTML and PDF."
+    },
+    {
+      "q": "Are the companies in the demo real clients?",
+      "a": "No, Caribe IT Partners and its 3 clients are fictional and use .test domains, which are reserved and do not exist. The CVEs in the lab are real and come from the official KEV catalog."
+    },
+    {
+      "q": "Why was a synthetic lab used instead of real vulnerable servers?",
+      "a": "Because exposing vulnerable equipment on purpose is a risk. The lab simulates assets with test sources that have the same interface as the real ones, so detection and diffs can be measured safely."
+    },
+    {
+      "q": "Has it been run on real domains, or only in the lab?",
+      "a": "Both: besides the lab, it ran in live passive mode on 2 of my own domains. That run showed that wildcard TLS hides subdomains, and its details are kept private."
+    },
+    {
+      "q": "Can it see the software versions my clients expose on the internet today?",
+      "a": "Only when a service publishes its version itself. A Shodan or Censys connector using the client's own key is pending, so for now the version data in the demo comes from the lab."
+    },
+    {
+      "q": "Why don't you just brute-force subdomain names to find more assets?",
+      "a": "Because guessing names is brute force, which falls outside a passive, authorized check. Instead the MSP declares the hosts it already knows."
+    },
+    {
+      "q": "How is this different from a vulnerability scanner?",
+      "a": "A vulnerability scanner actively probes ports and services; this monitor only reads public sources and makes one HTTPS visit per host, then explains the result in plain language each month."
+    },
+    {
+      "q": "Why should small businesses care about what the internet can see of them?",
+      "a": "Exposed edge devices and spoofable email are common ways in for attackers. Verizon's 2025 DBIR, cited on the page, found ransomware in 88% of the small-business breaches it analyzed."
+    },
+    {
+      "q": "How often does the monitor run?",
+      "a": "Once a month per client, comparing each month with the previous one. Automating the monthly run as a scheduled task is still pending."
+    },
+    {
+      "q": "How long is my clients' monitoring data kept?",
+      "a": "Results go only to the company and its MSP and are not published; the authorization template proposes keeping them for 12 months for the monthly comparison, adjustable in each agreement."
+    },
+    {
+      "q": "How much does the white-label monitoring cost per domain?",
+      "a": "There is no published price yet: the price per domain is still being defined. Book a 15-minute call to talk about your client base."
+    },
+    {
+      "q": "Is the monitor open source?",
+      "a": "Yes, the code is on GitHub under the MIT licence, with the lab, the scripts to rerun it and the tests."
+    },
+    {
+      "q": "Can I run the monitor myself instead of hiring the service?",
+      "a": "Yes, the README explains how to install the requirements, build the lab, measure detection and generate the site and reports. The white-label service is for MSPs that prefer not to maintain it."
+    },
+    {
+      "q": "How were the lab results measured?",
+      "a": "Risks were seeded across 3 fictional clients over 2 months and compared with an expected list; the result was 15 of 15 detected, 0 false positives, 2 of 2 dangling records and 3 of 3 correct diffs, plus 14 of 14 tests passing."
+    },
+    {
+      "q": "Can a non-technical business owner understand the report?",
+      "a": "That is its goal: each finding explains why it matters with an example, what to do and who does it. A test with a non-technical reader is still pending."
+    },
+    {
+      "q": "What is Certificate Transparency and why does the monitor use it?",
+      "a": "It is a set of public logs where TLS issuances for domains are recorded. Reading them reveals subdomains a company has used without guessing names, which keeps discovery passive."
+    },
+    {
+      "q": "Does the monitor replace my clients' firewall or antivirus?",
+      "a": "No, it only shows what is visible from outside each month and what to fix. Protection inside the network still depends on the tools and the IT provider the business already has."
+    },
+    {
+      "q": "What do you need from me as an MSP to start monitoring a client?",
+      "a": "A written authorization signed by each domain owner, the list of domains and, ideally, the inventory of hosts you already know, such as VPN or support portals."
+    },
+    {
+      "q": "Who runs the service and where are you based?",
+      "a": "Jeremy López, Jeiperd Solutions, in the Dominican Republic. You can book 15 minutes or write through WhatsApp from the page."
     }
   ],
   "/es/": [
@@ -49,6 +225,182 @@
     {
       "q": "¿Qué tan bien detectó los riesgos en las pruebas?",
       "a": "En el laboratorio, con 3 clientes ficticios durante 2 meses, detectó los 15 riesgos sembrados, incluidos dos registros colgados, sin falsos positivos, y las 3 comparaciones mes a mes fueron correctas."
+    },
+    {
+      "q": "¿Qué es la superficie de ataque externa, en palabras simples?",
+      "a": "Es todo lo de una empresa que cualquiera en internet puede ver y alcanzar: dominios, subdominios, sitios web, portales de VPN o acceso remoto y la configuración del correo. El monitor mira esa vista desde fuera, no el interior de la red."
+    },
+    {
+      "q": "¿Qué hace exactamente la revisión pasiva en cada host?",
+      "a": "Lee los registros públicos de transparencia de TLS y el DNS público, hace una visita HTTPS por host para leer sus cabeceras de seguridad y la fecha de vencimiento del TLS, y cruza la versión de software visible con el catálogo KEV de CISA."
+    },
+    {
+      "q": "¿Qué no hace el monitor, a propósito?",
+      "a": "No escanea puertos, no hace fuerza bruta de subdominios, ni fuzzing, ni explotación, ni pruebas de contraseñas, ni ingeniería social. Cualquier prueba activa necesitaría una autorización aparte."
+    },
+    {
+      "q": "¿Escaneas los dominios de mis prospectos para que les venda con los hallazgos?",
+      "a": "No, nunca se escanean prospectos para venderles. Solo se monitorean dominios cuyo dueño firmó una autorización escrita."
+    },
+    {
+      "q": "¿Hay una plantilla para la autorización escrita de cada dueño de dominio?",
+      "a": "Sí, el repo trae una plantilla de autorización de alcance con los dominios autorizados, el inventario declarado opcional, la vigencia, qué incluye y qué no, y un contacto para hallazgos críticos. Es orientativa, no asesoría legal."
+    },
+    {
+      "q": "¿Qué pasa si el monitor encuentra algo crítico en el dominio de un cliente?",
+      "a": "La plantilla de autorización nombra un contacto para hallazgos críticos y propone avisarle en menos de 24 horas. En el informe aparece arriba, en la lista de Esta semana, con el responsable y el plazo."
+    },
+    {
+      "q": "¿Qué es un registro DNS colgado y por qué sale como crítico?",
+      "a": "Es un subdominio que todavía apunta, con un CNAME, a un servicio de terceros que ya no existe. Alguien podría registrar ese servicio y publicar contenido con el nombre de la empresa, por ejemplo una página falsa para robar contraseñas."
+    },
+    {
+      "q": "¿Qué servicios de terceros cubre la revisión de toma de subdominio?",
+      "a": "Los CNAME que apuntan a servicios como Heroku, Azure, Amazon S3, GitHub Pages, Netlify, Vercel o Shopify cuando el destino ya no existe."
+    },
+    {
+      "q": "¿Cómo arreglo un subdominio colgado que marca el informe?",
+      "a": "Normalmente borrando el registro DNS que apunta al servicio que ya no existe, tarea de quien administra el DNS; el informe indica el registro y su destino."
+    },
+    {
+      "q": "¿Qué es el catálogo KEV de CISA?",
+      "a": "Es la lista de vulnerabilidades explotadas conocidas (Known Exploited Vulnerabilities) que mantiene CISA, la agencia de ciberseguridad de EE. UU., con fallas usadas en ataques reales. El laboratorio usó el catálogo oficial, con 1.810 entradas en ese momento."
+    },
+    {
+      "q": "¿Por qué los equipos de borde como VPN y acceso remoto tienen máxima prioridad?",
+      "a": "Porque están expuestos directamente a internet, y varias de las fallas más usadas en ataques reales, listadas en el catálogo KEV, afectan a VPN y accesos remotos. Una versión vulnerable visible ahí sale como crítica."
+    },
+    {
+      "q": "¿Qué productos reconoce hoy el cruce con KEV?",
+      "a": "El laboratorio cruza Fortinet FortiOS, Citrix NetScaler y ConnectWise ScreenConnect, con los rangos de versiones afectadas sacados del aviso de cada fabricante, porque KEV no trae versiones."
+    },
+    {
+      "q": "¿Un hallazgo de KEV significa que hackearon a mi cliente?",
+      "a": "No, significa que una versión visible públicamente coincide con una falla que se explota en ataques reales; el informe dice actualizar y revisar señales de intrusión con la guía del fabricante, nunca que la empresa esté comprometida."
+    },
+    {
+      "q": "¿Qué diferencia hay entre DMARC p=none, quarantine y reject?",
+      "a": "Con p=none los receptores solo reportan y el correo falso con tu nombre sigue llegando. Quarantine les pide mandar a spam el que falla y reject les pide rechazarlo. El informe sugiere subir por etapas."
+    },
+    {
+      "q": "¿Qué pasa si el dominio de un cliente no tiene registro DMARC?",
+      "a": "Sale como alto: cualquiera podría enviar correos haciéndose pasar por la empresa, como facturas falsas a sus clientes. La corrección sugerida es un DMARC en modo observación con reportes y luego un plan para pasar a rechazo."
+    },
+    {
+      "q": "¿Subir DMARC a cuarentena puede romper el correo legítimo de mi cliente?",
+      "a": "Puede pasar si los remitentes legítimos aún no están bien configurados; por eso el informe dice revisar primero los reportes de DMARC, corregir esos remitentes y luego endurecer la política por etapas."
+    },
+    {
+      "q": "¿El monitor revisa SPF?",
+      "a": "Sí, un dominio sin registro SPF sale como medio, porque SPF indica a los servidores receptores qué servidores pueden enviar correo por el dominio."
+    },
+    {
+      "q": "¿Cuándo aparece en el informe un TLS a punto de vencer?",
+      "a": "Cuando vence en 14 días o menos sale como medio, y si ya venció sale como alto; el informe también muestra los días que le quedan a cada host."
+    },
+    {
+      "q": "¿Qué cabeceras de seguridad del navegador busca?",
+      "a": "HSTS, Content-Security-Policy y X-Content-Type-Options (nosniff). Si faltan es un hallazgo bajo: son defensas gratuitas que el navegador aplica si el sitio las pide."
+    },
+    {
+      "q": "¿Cómo se priorizan los hallazgos en el informe?",
+      "a": "Por gravedad, crítico, alto, medio y bajo, con un plazo en palabras simples como hoy, este mes o cuando se pueda, y el responsable, como quien administra el DNS o el proveedor de TI."
+    },
+    {
+      "q": "¿Qué trae la sección Esta semana del informe?",
+      "a": "Las pocas acciones que más importan ahora, cada una con qué hacer, quién lo hace y para cuándo, para que el dueño de la pyme no tenga que leer todo el informe para actuar."
+    },
+    {
+      "q": "¿Qué muestra la comparación mes a mes?",
+      "a": "Hallazgos nuevos y resueltos, y activos nuevos y desaparecidos desde el mes anterior. Un activo cuenta como activo si resuelve en DNS ese mes, porque los registros de transparencia nunca olvidan nombres viejos."
+    },
+    {
+      "q": "¿Para quién está escrito el informe mensual?",
+      "a": "Para el dueño de la pyme, en lenguaje llano: por qué importa cada hallazgo, qué hacer y quién lo hace. Los detalles técnicos, como hosts y versiones, quedan en una tabla para el proveedor de TI."
+    },
+    {
+      "q": "¿En qué idiomas y formatos se entrega el informe?",
+      "a": "En español e inglés, como página HTML y como PDF, con la marca del MSP."
+    },
+    {
+      "q": "¿Cómo funciona la marca blanca?",
+      "a": "Se genera una hoja de estilos de marca a partir de la configuración del MSP, con el color del texto elegido automáticamente por contraste; el informe de ejemplo muestra el nombre y el correo de soporte del MSP ficticio en lugar de los míos."
+    },
+    {
+      "q": "¿Qué muestra el panel del MSP?",
+      "a": "Todos los clientes del MSP en una vista: activos, hallazgos abiertos por gravedad, nuevos y resueltos desde el mes pasado, y el enlace al informe de cada uno en HTML y PDF."
+    },
+    {
+      "q": "¿Las empresas de la demo son clientes reales?",
+      "a": "No, Caribe IT Partners y sus 3 clientes son ficticios y usan dominios .test, reservados e inexistentes. Las CVE del laboratorio sí son reales y salen del catálogo KEV oficial."
+    },
+    {
+      "q": "¿Por qué se usó un laboratorio sintético y no servidores vulnerables reales?",
+      "a": "Porque exponer equipos vulnerables a propósito es un riesgo. El laboratorio simula los activos con fuentes de prueba que tienen la misma interfaz que las reales, así se mide la detección y la comparación sin peligro."
+    },
+    {
+      "q": "¿Se ha corrido sobre dominios reales o solo en el laboratorio?",
+      "a": "Ambas cosas: además del laboratorio, se corrió en modo pasivo real sobre 2 dominios propios. Esa prueba mostró que el TLS comodín oculta subdominios, y sus detalles se mantienen privados."
+    },
+    {
+      "q": "¿Puede ver hoy las versiones de software que mis clientes exponen en internet?",
+      "a": "Solo cuando un servicio publica su versión por sí mismo. El conector con Shodan o Censys usando la clave del cliente está pendiente, así que por ahora las versiones de la demo vienen del laboratorio."
+    },
+    {
+      "q": "¿Por qué no se adivinan nombres de subdominio por fuerza bruta para encontrar más activos?",
+      "a": "Porque adivinar nombres es fuerza bruta y eso queda fuera de una revisión pasiva y autorizada. En su lugar, el MSP declara los hosts que ya conoce."
+    },
+    {
+      "q": "¿En qué se diferencia de un escáner de vulnerabilidades?",
+      "a": "Un escáner de vulnerabilidades sondea puertos y servicios de forma activa; este monitor solo lee fuentes públicas y hace una visita HTTPS por host, y cada mes explica el resultado en lenguaje llano."
+    },
+    {
+      "q": "¿Por qué debería importarle a una pyme lo que internet ve de ella?",
+      "a": "Los equipos de borde expuestos y el correo suplantable son entradas habituales para los atacantes. El DBIR 2025 de Verizon, citado en la página, encontró ransomware en el 88 % de las brechas de pymes analizadas."
+    },
+    {
+      "q": "¿Cada cuánto corre el monitor?",
+      "a": "Una vez al mes por cliente, comparando cada mes con el anterior. Automatizar la ejecución mensual como tarea programada aún está pendiente."
+    },
+    {
+      "q": "¿Cuánto tiempo se guardan los datos del monitoreo de mis clientes?",
+      "a": "Los resultados se entregan solo a la empresa y a su MSP y no se publican; la plantilla de autorización propone guardarlos 12 meses para la comparación mensual, ajustable en cada acuerdo."
+    },
+    {
+      "q": "¿Cuánto cuesta el monitoreo en marca blanca por dominio?",
+      "a": "Todavía no hay precio publicado: el precio por dominio está por definir. Agenda una llamada de 15 minutos para hablar de tu cartera de clientes."
+    },
+    {
+      "q": "¿El monitor es de código abierto?",
+      "a": "Sí, el código está en GitHub con licencia MIT, junto con el laboratorio, los scripts para repetirlo y las pruebas."
+    },
+    {
+      "q": "¿Puedo correr el monitor yo mismo en lugar de contratar el servicio?",
+      "a": "Sí, el README explica cómo instalar los requisitos, montar el laboratorio, medir la detección y generar el sitio y los informes. El servicio en marca blanca es para MSPs que prefieren no mantenerlo."
+    },
+    {
+      "q": "¿Cómo se midieron los resultados del laboratorio?",
+      "a": "Se sembraron riesgos en 3 clientes ficticios durante 2 meses y se compararon con una lista esperada: 15 de 15 detectados, 0 falsos positivos, 2 de 2 registros colgados y 3 de 3 comparaciones correctas, más 14 de 14 pruebas superadas."
+    },
+    {
+      "q": "¿Un dueño de pyme sin conocimientos técnicos puede entender el informe?",
+      "a": "Ese es su objetivo: cada hallazgo explica por qué importa con un ejemplo, qué hacer y quién lo hace. La prueba con un lector no técnico aún está pendiente."
+    },
+    {
+      "q": "¿Qué es Certificate Transparency y por qué lo usa el monitor?",
+      "a": "Es un conjunto de registros públicos donde se anotan las emisiones de TLS de los dominios. Leerlos revela subdominios que la empresa ha usado sin adivinar nombres, y así el descubrimiento sigue siendo pasivo."
+    },
+    {
+      "q": "¿El monitor reemplaza el firewall o el antivirus de mis clientes?",
+      "a": "No, solo muestra lo que se ve desde fuera cada mes y qué corregir. La protección dentro de la red sigue dependiendo de las herramientas y del proveedor de TI que ya tiene la empresa."
+    },
+    {
+      "q": "¿Qué necesitas de mí como MSP para empezar a monitorear a un cliente?",
+      "a": "Una autorización escrita firmada por cada dueño de dominio, la lista de dominios y, si es posible, el inventario de hosts que ya conoces, como portales de VPN o de soporte."
+    },
+    {
+      "q": "¿Quién opera el servicio y desde dónde?",
+      "a": "Jeremy López, de Jeiperd Solutions, en la República Dominicana. Puedes agendar 15 minutos o escribir por WhatsApp desde la página."
     }
   ]
 }
