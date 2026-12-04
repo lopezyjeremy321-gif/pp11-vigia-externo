@@ -1,0 +1,54 @@
+{
+  "/": [
+    {
+      "q": "Is this external attack surface monitoring a penetration test?",
+      "a": "No, it is passive. It finds subdomains in public certificate logs plus the inventory the MSP already knows, without guessing names, and checks what is visible from the internet."
+    },
+    {
+      "q": "What does the monthly external scan check on each client domain?",
+      "a": "Email (SPF, DMARC), certificates, browser protections and dangling DNS records. If an edge device shows a version with a flaw in CISA's KEV catalog of actively exploited flaws, it is flagged critical."
+    },
+    {
+      "q": "Can I deliver the monitoring reports to my MSP clients under my own brand?",
+      "a": "Yes, I run it white-label: you deliver the plain-language monthly report with your logo, covering what changed, what to do and who, and I maintain the monitor."
+    },
+    {
+      "q": "Do I need my clients' permission to monitor their domains?",
+      "a": "Yes. It only runs with written authorization from each domain owner."
+    },
+    {
+      "q": "Why does the monitor accept a domain inventory if it already reads certificate logs?",
+      "a": "Because wildcard certificates hide subdomains from public logs, which showed up when I ran it live on 2 of my own domains. Software versions are only visible when a service exposes them; a Shodan or Censys source is not connected yet."
+    },
+    {
+      "q": "How well did it detect risks in testing?",
+      "a": "In the lab, with 3 fictional clients over 2 months, it detected all 15 seeded risks, including two dangling records, with no false positives, and all 3 month-over-month diffs were correct."
+    }
+  ],
+  "/es/": [
+    {
+      "q": "¿Este monitoreo de superficie de ataque externa es una prueba de penetración?",
+      "a": "No, es pasivo. Busca subdominios en los registros públicos de TLS (Certificate Transparency) más el inventario que el MSP ya conoce, sin adivinar nombres, y revisa lo que se ve desde internet."
+    },
+    {
+      "q": "¿Qué revisa el monitoreo mensual en cada dominio de cliente?",
+      "a": "Correo (SPF, DMARC), vencimiento de TLS, protecciones del navegador y registros DNS colgados. Si un equipo de borde muestra una versión con una falla del catálogo KEV de CISA, explotada activamente, sale como crítico."
+    },
+    {
+      "q": "¿Puedo entregar los informes a mis clientes de MSP con mi propia marca?",
+      "a": "Sí, lo opero en marca blanca: tú entregas el informe mensual en lenguaje llano con tu logo, con qué cambió, qué hacer y quién, y yo mantengo el monitor."
+    },
+    {
+      "q": "¿Necesito permiso de mis clientes para monitorear sus dominios?",
+      "a": "Sí. Solo funciona con autorización escrita de cada dueño de dominio."
+    },
+    {
+      "q": "¿Por qué el monitor acepta un inventario de dominios si ya lee los registros públicos de TLS?",
+      "a": "Porque con un TLS comodín (wildcard) los subdominios no aparecen en los registros públicos, como se vio al correrlo en modo real sobre 2 dominios propios. Las versiones de software solo se ven si un servicio las publica; una fuente como Shodan o Censys aún no está conectada."
+    },
+    {
+      "q": "¿Qué tan bien detectó los riesgos en las pruebas?",
+      "a": "En el laboratorio, con 3 clientes ficticios durante 2 meses, detectó los 15 riesgos sembrados, incluidos dos registros colgados, sin falsos positivos, y las 3 comparaciones mes a mes fueron correctas."
+    }
+  ]
+}
