@@ -1,0 +1,15 @@
+{
+ "nodos": [
+  {
+   "@type": "Service",
+   "name": "Attack surface monitoring for MSPs",
+   "description": "Passive external monitoring for MSPs: forgotten subdomains, KEV-listed flaws, expiring TLS and weak DMARC in white-label reports. See the demo panel.",
+   "url": "https://pp11-vigia-externo.vercel.app/",
+   "serviceType": "Attack surface monitoring for MSPs",
+   "areaServed": "Remote"
+  }
+ ],
+ "rutas": [
+  "/"
+ ]
+}
