@@ -1,12 +1,12 @@
-# External attack surface monitoring for MSPs (demo)
+# Attack surface monitoring for MSPs
 
-> Demo of passive external monitoring for MSPs: forgotten subdomains, KEV-listed flaws, expiring TLS and weak DMARC, in white-label monthly reports.
+> Passive external monitoring for MSPs: forgotten subdomains, KEV-listed flaws, expiring TLS and weak DMARC in white-label reports. See the demo panel.
 
 ## Pages
-- [External attack surface monitoring for MSPs (demo)](https://pp11-vigia-externo.vercel.app/): Demo of passive external monitoring for MSPs: forgotten subdomains, KEV-listed flaws, expiring TLS and weak DMARC, in white-label monthly reports.
-- [Monitoreo de superficie de ataque externa para MSPs](https://pp11-vigia-externo.vercel.app/es/): Demo de monitoreo externo pasivo para MSPs: subdominios olvidados, fallas del catálogo KEV, TLS por vencer y DMARC, en informes mensuales de marca blanca.
-- [Panel de seguridad de marca blanca para MSPs (demo)](https://pp11-vigia-externo.vercel.app/es/panel/): Panel demo para MSPs: riesgos externos de cada cliente por gravedad, cambios desde el mes pasado e informe listo para enviar con su marca. Datos ficticios.
-- [White-label MSP security dashboard (demo)](https://pp11-vigia-externo.vercel.app/panel/): Demo dashboard for MSPs: each client's external risks by severity, changes since last month and a ready-to-send report under your brand. Fictional data.
+- [Attack surface monitoring for MSPs | Jeiperd](https://pp11-vigia-externo.vercel.app/): Passive external monitoring for MSPs: forgotten subdomains, KEV-listed flaws, expiring TLS and weak DMARC in white-label reports. See the demo panel.
+- [Monitoreo de superficie de ataque para MSPs | Jeiperd](https://pp11-vigia-externo.vercel.app/es/): Monitoreo externo pasivo para MSPs: subdominios olvidados, fallas KEV, TLS por vencer y DMARC, en informes de marca blanca. Mira el panel demo.
+- [Panel de seguridad de marca blanca para MSPs | Jeiperd](https://pp11-vigia-externo.vercel.app/es/panel/): Panel demo para MSPs: riesgos externos de cada cliente por gravedad, cambios desde el mes pasado e informe listo para enviar con su marca. Datos ficticios.
+- [White-label security dashboard for MSPs | Jeiperd](https://pp11-vigia-externo.vercel.app/panel/): Demo dashboard for MSPs: each client's external risks by severity, changes since last month and a ready-to-send report under your brand. Fictional data.
 
 ## About
 - Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/

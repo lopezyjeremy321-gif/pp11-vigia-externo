@@ -1,42 +1,42 @@
 {
   "/": {
-    "title": "External attack surface monitoring for MSPs (demo)",
-    "description": "Demo of passive external monitoring for MSPs: forgotten subdomains, KEV-listed flaws, expiring TLS and weak DMARC, in white-label monthly reports."
+    "title": "Attack surface monitoring for MSPs | Jeiperd",
+    "description": "Passive external monitoring for MSPs: forgotten subdomains, KEV-listed flaws, expiring TLS and weak DMARC in white-label reports. See the demo panel."
   },
   "/es/": {
-    "title": "Monitoreo de superficie de ataque externa para MSPs",
-    "description": "Demo de monitoreo externo pasivo para MSPs: subdominios olvidados, fallas del catálogo KEV, TLS por vencer y DMARC, en informes mensuales de marca blanca."
+    "title": "Monitoreo de superficie de ataque para MSPs | Jeiperd",
+    "description": "Monitoreo externo pasivo para MSPs: subdominios olvidados, fallas KEV, TLS por vencer y DMARC, en informes de marca blanca. Mira el panel demo."
   },
   "/panel/": {
-    "title": "White-label MSP security dashboard (demo)",
+    "title": "White-label security dashboard for MSPs | Jeiperd",
     "description": "Demo dashboard for MSPs: each client's external risks by severity, changes since last month and a ready-to-send report under your brand. Fictional data."
   },
   "/es/panel/": {
-    "title": "Panel de seguridad de marca blanca para MSPs (demo)",
+    "title": "Panel de seguridad de marca blanca para MSPs | Jeiperd",
     "description": "Panel demo para MSPs: riesgos externos de cada cliente por gravedad, cambios desde el mes pasado e informe listo para enviar con su marca. Datos ficticios."
   },
   "/informe/el-cibao/en.html": {
-    "title": "Sample external security report: hardware store (demo)",
+    "title": "Sample MSP security report: hardware store | Jeiperd",
     "description": "Sample monthly passive monitoring report for a fictional hardware store: no open findings, and a missing SPF record and expiring TLS fixed."
   },
   "/informe/el-cibao/es.html": {
-    "title": "Informe de seguridad externa de muestra: ferretería (demo)",
+    "title": "Informe MSP de muestra: ferretería (demo) | Jeiperd",
     "description": "Informe mensual de muestra para una ferretería ficticia: sin hallazgos abiertos, y con el SPF que faltaba y un TLS por vencer ya resueltos."
   },
   "/informe/los-haitises/en.html": {
-    "title": "Sample attack surface report: real estate firm (demo)",
+    "title": "Sample MSP security report: real estate | Jeiperd",
     "description": "Sample report for a fictional real estate firm: a dangling subdomain, a KEV-listed ScreenConnect flaw and DMARC at p=none, each with what to do and who."
   },
   "/informe/los-haitises/es.html": {
-    "title": "Informe de superficie de ataque de muestra: inmobiliaria",
+    "title": "Informe MSP de muestra: inmobiliaria (demo) | Jeiperd",
     "description": "Informe de muestra para una inmobiliaria ficticia: subdominio colgado, falla de ScreenConnect del catálogo KEV y DMARC en p=none, con qué hacer y quién."
   },
   "/informe/sonrisa-caribe/en.html": {
-    "title": "Sample attack surface report: dental clinic (demo)",
+    "title": "Sample MSP security report: dental clinic | Jeiperd",
     "description": "Sample monthly report for a fictional dental clinic: a subdomain pointing to a deleted Azure service, plus an exploited NetScaler flaw already fixed."
   },
   "/informe/sonrisa-caribe/es.html": {
-    "title": "Informe de superficie de ataque de muestra: clínica dental",
+    "title": "Informe MSP de muestra: clínica dental | Jeiperd",
     "description": "Informe mensual de muestra para una clínica dental ficticia: un subdominio que apunta a un servicio de Azure borrado, y una falla de NetScaler ya resuelta."
   }
 }
